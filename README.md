@@ -14,6 +14,7 @@
 | [`isometric-anatomy`](./isometric-anatomy) | 抽象算法与架构的「可交互等距机械装置」解剖图解 | `anatomy` | 四阶阴影等距 `.svg` / 实时数学联动 `.html` |
 | [`srt-whiteboard-animator`](./srt-whiteboard-animator) | SRT 字幕驱动的暖米色纸张流式手绘白板讲解动画 | `srt-whiteboard-animation` | 分镜标注预览台、`ink -> color` 手绘 `.mp4` |
 | [`vertical-shorts-editor`](./vertical-shorts-editor) | 9:16 竖屏口播短视频蓝图精剪、安全区校验与动效包装 | `vertical-motion-editor` | `1080x1920` `.mp4`、卡拉 OK `.ass`、Remotion 工程 |
+| [`opus-film-studio`](./opus-film-studio) | 15 大艺术/纪实流派的代码驱动叙事微电影制片厂 | `Lemo-Opuscar` | 程序化画布动画、TTS 配音 `.srt`、物理建模配乐、`-14 LUFS` 母带 `.mp4` |
 
 ---
 
@@ -42,6 +43,11 @@
 - **代码化剪辑蓝图（`plan.json`）**：统一编排前 3 秒黄金 Hook 横幅、按语气的推镜裁切（Punch-in cuts）、逐词高亮动态字幕、B-roll 空镜与数据卡片。
 - **9:16 平台安全区硬校验**：`scripts/validate_plan.py` 自动拦截侵入顶部状态栏、右侧互动按钮栏、底部进度条或遮挡人物面部的元素。
 - **双引擎编译**：`scripts/compile_vertical.py`既可直接调用 FFmpeg 输出 `1080x1920` 成片与 `.ass` 动态字幕（在无 `libass` 环境下自动回退 macOS CoreText 高清图层合成），也可一键生成完整 Remotion TypeScript 工程（`scaffold-remotion`）。
+
+### 6. `opus-film-studio`
+- **15 大艺术与纪实风格圣经（`STYLE.md` 体系）**：内置水彩笔触、厚涂油画、浮世绘木版画、档案纪录片、LiDAR 激光点云、复古绿磷 CRT、剪纸定格、赛璐珞动画等 15 类程序化渲染风格，并支持扩展自定义 `~/my-film-styles/`。
+- **声音先行与电影导演语法**：遵循五幕情绪弧线、景别交替与 J-cut / L-cut 剪辑；`scripts/opus_studio.py voice` 逐句合成旁白并反推精确分镜时长与 `.srt` 字幕。
+- **物理建模配乐与广播级母带**：内置 Karplus-Strong 拨弦物理建模配乐合成（`score`），并通过 FFmpeg 侧链闪避（Sidechain Ducking）+ EBU R128 `-14 LUFS` 响度标准化合成最终 `.mp4`（`master`）。
 
 ---
 

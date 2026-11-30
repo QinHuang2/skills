@@ -1,0 +1,4 @@
+interface:
+  display_name: "Opus Film Studio"
+  short_description: "Direct, narrate, score, and master stylized short films through code across 15 visual genres."
+  default_prompt: "Use opus-film-studio to write a storyboard, select a visual film style, and produce a narrated code-driven short film about:"
