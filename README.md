@@ -1,6 +1,6 @@
 # Agent Skills Collection (`QinHuang2/skills`)
 
-一套面向 **Antigravity / Claude Code / Codex / Cursor** 的高审美视觉设计、技术机械图解与代码驱动视频制作 Skills 集合。每个 Skill 均遵循标准 `SKILL.md` 渐进式披露规范，内置参考规范库（`references/`）与零额外依赖可执行的 Python 辅助工具链（`scripts/`）。
+一套面向 **Antigravity / Claude Code / Codex / Cursor** 的高审美视觉设计、技术机械图解与代码驱动视频制作 Skills 集合。每个 Skill 均遵循标准 `SKILL.md` 渐进式披露规范，按各自的工作流提供参考资料和执行工具。
 
 ---
 
@@ -14,7 +14,7 @@
 | [`isometric-anatomy`](./isometric-anatomy) | 抽象算法与架构的「可交互等距机械装置」解剖图解 | `anatomy` | 四阶阴影等距 `.svg` / 实时数学联动 `.html` |
 | [`srt-whiteboard-animator`](./srt-whiteboard-animator) | SRT 字幕驱动的暖米色纸张流式手绘白板讲解动画 | `srt-whiteboard-animation` | 分镜标注预览台、`ink -> color` 手绘 `.mp4` |
 | [`vertical-shorts-editor`](./vertical-shorts-editor) | 9:16 竖屏口播短视频蓝图精剪、安全区校验与动效包装 | `vertical-motion-editor` | `1080x1920` `.mp4`、卡拉 OK `.ass`、Remotion 工程 |
-| [`opus-film-studio`](./opus-film-studio) | 15 大艺术/纪实流派的代码驱动叙事微电影制片厂 | `Lemo-Opuscar` | 程序化画布动画、TTS 配音 `.srt`、物理建模配乐、`-14 LUFS` 母带 `.mp4` |
+| [`opus-film-studio`](./opus-film-studio) | 基于 Lemo-Opuscar 完整风格库的代码制片 | [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) | 分镜、程序化动画、配音、配乐、字幕与 MP4 |
 
 ---
 
@@ -45,9 +45,12 @@
 - **双引擎编译**：`scripts/compile_vertical.py`既可直接调用 FFmpeg 输出 `1080x1920` 成片与 `.ass` 动态字幕（在无 `libass` 环境下自动回退 macOS CoreText 高清图层合成），也可一键生成完整 Remotion TypeScript 工程（`scaffold-remotion`）。
 
 ### 6. `opus-film-studio`
-- **15 大艺术与纪实风格圣经（`STYLE.md` 体系）**：内置水彩笔触、厚涂油画、浮世绘木版画、档案纪录片、LiDAR 激光点云、复古绿磷 CRT、剪纸定格、赛璐珞动画等 15 类程序化渲染风格，并支持扩展自定义 `~/my-film-styles/`。
-- **声音先行与电影导演语法**：遵循五幕情绪弧线、景别交替与 J-cut / L-cut 剪辑；`scripts/opus_studio.py voice` 逐句合成旁白并反推精确分镜时长与 `.srt` 字幕。
-- **物理建模配乐与广播级母带**：内置 Karplus-Strong 拨弦物理建模配乐合成（`score`），并通过 FFmpeg 侧链闪避（Sidechain Ducking）+ EBU R128 `-14 LUFS` 响度标准化合成最终 `.mp4`（`master`）。
+
+- **完整风格库**。使用 Lemo-Opuscar 的 15 类、99 种风格、样片、逐风格制作指南与纪实素材工具。风格库随上游更新。 [原版风格画廊](https://lemomo-ai.github.io/lemo-opuscar/)
+- **完整制片流程**。支持选风格、故事与分镜、代码绘制、逐帧渲染、配音、字幕、配乐、混音、质检与导出。可从现有风格改版，也可以制作、保存和复用个人风格。
+- **运行方式**。从项目目录触发 `opus-film-studio`。首次运行时下载上游库，再按项目安装 core、voice、music 和素材依赖。需要 Git、Node 20+、FFmpeg 7+、Python 3.11+ 或 uv。各风格的附加依赖与样片授权见上游说明。
+- **示例**。「用纸雕灯影做一支 40 秒抖音竖屏短片，普通话配音，主题是雨夜的末班公交。」
+- **已有项目**。此前的 `scripts/opus_studio.py` 和 `film.json` 流程仍可通过原命令运行。
 
 ---
 

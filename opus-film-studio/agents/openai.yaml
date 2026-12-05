@@ -1,4 +1,4 @@
 interface:
   display_name: "Opus Film Studio"
-  short_description: "Direct, narrate, score, and master stylized short films through code across 15 visual genres."
-  default_prompt: "Use opus-film-studio to write a storyboard, select a visual film style, and produce a narrated code-driven short film about:"
+  short_description: "Make code-driven films with the full Lemo-Opuscar library."
+  default_prompt: "Use $opus-film-studio to choose a style from the full Lemo-Opuscar catalog and produce an original short film about my topic."
