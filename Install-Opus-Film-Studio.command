@@ -24,8 +24,8 @@ with tempfile.TemporaryDirectory(prefix="opus-source-") as temp:
     subprocess.run(["git","init","--quiet",str(repository)],check=True)
     subprocess.run(["git","-C",str(repository),"remote","add","origin",REPOSITORY],check=True)
     subprocess.run(["git","-C",str(repository),"fetch","--depth=1","origin",REVISION],check=True)
-    subprocess.run(["git","-C",str(repository),"checkout","--detach",REVISION],check=True)
-    subprocess.run(["git","-C",str(repository),"submodule","update","--init","--recursive","--depth=1"],check=True)
+    subprocess.run(["git","-C",str(repository),"checkout","--detach","FETCH_HEAD"],check=True)
+    subprocess.run(["git","-C",str(repository),"submodule","update","--init","--recursive","--depth=1","--","opus-film-studio/library"],check=True)
     source = repository/"opus-film-studio"
     with tempfile.TemporaryDirectory(prefix=".opus-install-",dir=skills) as stage:
         staged = Path(stage)/"opus-film-studio"
