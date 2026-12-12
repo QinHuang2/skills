@@ -1,6 +1,7 @@
 ---
 name: opus-film-studio
-description: Direct and produce films with the complete Lemo-Opuscar library: all 99 original styles, original demo sources, Canvas/WebGL/3D rendering, Chinese/English narration, speech checks, sampled and synthesized music, sound effects, subtitles, mastering, documentary source material, and saved custom styles. Use for short films, explainers, promos, animation, style browsing, demo previews, or adapting and saving a film style. 中文：短片、动画、宣传片、科普、产品拆解、剪辑纪实、选风格、定制风格。
+description: >-
+  Direct and produce films with the complete Lemo-Opuscar library: all 99 original styles, original demo sources, Canvas/WebGL/3D rendering, Chinese/English narration, speech checks, sampled and synthesized music, sound effects, subtitles, mastering, documentary source material, and saved custom styles. Use for short films, explainers, promos, animation, style browsing, demo previews, or adapting and saving a film style. 中文：短片、动画、宣传片、科普、产品拆解、剪辑纪实、选风格、定制风格。
 ---
 
 # Opus Film Studio

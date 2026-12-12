@@ -9,7 +9,7 @@ import sys
 import tempfile
 
 REPOSITORY = "https://github.com/QinHuang2/skills.git"
-REVISION = "3edc18b09000e5bbd979f0c56e97d02b70b62e4c"
+REVISION = "main"
 for program in ("git", "node", "npm", "ffmpeg", "ffprobe"):
     if not shutil.which(program):
         sys.exit("缺少 " + program + "，请先安装该工具后重新运行。")
