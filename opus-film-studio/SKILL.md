@@ -1,26 +1,35 @@
 ---
 name: opus-film-studio
-description: Direct and make code-driven films using the full Lemo-Opuscar library. Use for short films, explainers, promos, animation, edited documentaries, and original films from photos, footage, scans, CAD models, or data. Use to choose from the film style catalog, preview a demo, adapt an existing style, design a new style, or make a film in a saved style. 中文触发包括短片、动画、宣传片、科普、产品拆解、剪辑纪实、选风格和定制风格。
+description: Direct and produce films with the complete Lemo-Opuscar library: all 99 original styles, original demo sources, Canvas/WebGL/3D rendering, Chinese/English narration, speech checks, sampled and synthesized music, sound effects, subtitles, mastering, documentary source material, and saved custom styles. Use for short films, explainers, promos, animation, style browsing, demo previews, or adapting and saving a film style. 中文：短片、动画、宣传片、科普、产品拆解、剪辑纪实、选风格、定制风格。
 ---
 
 # Opus Film Studio
 
-Use the Lemo-Opuscar production library as the source of truth for style definitions, sample films, directing, custom styles, and production tools. The library is maintained by Lemomo (LemoLab).
+Use the original Lemo-Opuscar library, by Lemomo (LemoLab), as the production implementation. The full upstream snapshot is attached at `library/` as a pinned Git submodule. A recursive clone includes all its original files. Skill installers that omit submodules are supported: setup downloads the same complete pinned snapshot. `upstream-manifest.json` identifies and checks every original file. Never substitute the former 15 presets, generic geometric frames, silent voice tracks or a simplified pipeline.
 
-## Open the library
+## Start
 
-1. From the user's working directory run `sh "<skill-directory>/scripts/setup.sh"`. Read the final `LIB=<path>` line and use that absolute path below. The bootstrap reuses the tested version of the library when available, or downloads the pinned upstream revision into a versioned cache. `LEMO_OPUSCAR_HOME` can point to that same revision or a fresh destination. Read the setup output for missing system tools.
-2. Read `$LIB/AGENTS.md` and follow its routing. Use this skill’s setup command for the guide’s bootstrap, dependency, and demo-download steps. Use `$LIB/styles/README.md` for style names and folders, `$LIB/DIRECTOR.md` for directing and delivery, `$LIB/TECHNIQUE.md` and `$LIB/core/README.md` for production, and `$LIB/MY-STYLES.md` for creating, testing, and saving styles. Start with the user's saved styles when applicable. Use the available host input mechanism for any necessary questions and make creative choices the user delegates.
-3. For a style browsing or preview request, use the catalog, the style's `STYLE.md` and the official gallery. Include the original preview links. For a production request, use the workflow below.
+1. Run `sh "<skill-directory>/scripts/setup.sh"` from the user's working directory. It prepares a complete verified runtime and prints `LIB=<absolute-path>` on its final line. It never overwrites an existing incomplete or edited destination. Set `LEMO_OPUSCAR_HOME` to another destination when necessary.
+2. Read `$LIB/AGENTS.md` completely and follow its routing. Use the host's available question mechanism when the guide names a different host's tool. Honor information and creative decisions the user has already supplied.
+3. Read the user's saved-style index at `~/lemo-my-styles/README.md` when present. Preserve this upstream location and custom-style structure so either entry point can use saved styles.
+4. For the catalog, run `sh "<skill-directory>/scripts/setup.sh" styles` or read `$LIB/styles/README.md`. Resolve Chinese names, English names, aliases and folders against the original index. Show the original gallery and demo links. Do not mix the 99 production styles with the separate OPUSCAR 98 showcase.
 
-[Official gallery and demo films](https://lemomo-ai.github.io/lemo-opuscar/) · [Upstream repository and licensing](https://github.com/lemomo-ai/lemo-opuscar)
+## Production
 
-## Run production
+- Read `$LIB/DIRECTOR.md`, `$LIB/TECHNIQUE.md`, `$LIB/core/README.md` and the selected style's `$LIB/styles/<slug>/STYLE.md`. Read `$LIB/MY-STYLES.md` for modifying, creating or using a saved style. These original guides define the complete workflow, including source gathering, treatment, storyboard, production, checks and delivery.
+- Start dependencies with `sh "<skill-directory>/scripts/setup.sh" deps`. Add `voice music` when needed. The original requirements, voice models, instrument fetcher and production tools are preserved. Optional packages and source data required by individual styles are installed in the film project as its guide specifies.
+- For image-assisted styles, run `python3 core/image/gen_image.py --check` from `$LIB`. Use the user's available image generator when the CLI is unavailable; follow the style's exact asset prompts, naming and consistency rules. Report a missing generator rather than substituting code-drawn characters.
+- Write the treatment before reading a demo's source. Every original demo is present in the full runtime; `sh "<skill-directory>/scripts/setup.sh" demo <slug>` prints its location. Follow the original guide's order for documentary source material and custom-style approval.
+- Create each film project in the working directory requested by the user. Run `core/` and `tools/` commands from `$LIB` with the film's absolute path. Serve library resources at `/core/...` and project resources through `/@film/`, as the original tools require.
+- Render the actual film HTML using `node core/render/video.mjs "<absolute-project>" --fps <fps> --out "<project>/out/video.mp4"`. The page must implement `window.render(t)`, `window.READY`, and `window.DUR`. Never export a different native scene in place of that HTML.
+- Use original `core/tts/tts.py`, `tts_zh.py`, `asr_check.py`, `core/audio/sampler.py`, `pluck.py`, `sfx.py`, and `core/render/mux.sh` as appropriate. Treat errors as errors; never complete narrated work using an estimated silent substitute.
+- Review contact sheets, key-action strips, text readability, voice recognition, synchronization and loudness, then watch the final film with sound. Deliver the MP4, poster, subtitles when applicable, treatment, credits and reproducible source/build script required by `$LIB/DIRECTOR.md`.
 
-- Start core dependency setup early when rendering a film. Run `sh "<skill-directory>/scripts/setup.sh" deps`. Add `voice` or `music` to that command when needed. When the browser download is unavailable and a compatible Chrome or Chromium is installed, set `PLAYWRIGHT_CHROME` to its absolute executable path for setup and rendering. Use the asset-specific commands in the upstream guides for sample libraries, 3D assets, and other optional dependencies. Report missing system tools as part of the brief.
-- Resolve the style by its English name, Chinese name, alias, or folder. Read its `STYLE.md`. For image-assisted styles, run the upstream image-generation check before committing to the style. Use the renderer, source-material tools, and asset requirements named by the actual style.
-- Follow the upstream brief, treatment, storyboard, production, and quality checks. Write the treatment before opening the demo's source. For a style that edits real material, use the source-gathering tools named by its `STYLE.md` at the point specified in the upstream workflow. Fetch a demo with `sh "<skill-directory>/scripts/setup.sh" demo <slug>` when its source is needed.
-- Create the film project in the user's working directory. Run library commands from `$LIB` with the film project's absolute path. For web-based renders use the library's served paths (such as `/core/lib.js`) and its `/@film/` project route. Create an original treatment for the user's subject. Deliver the files and checks listed in `$LIB/DIRECTOR.md`.
-- For a custom style, use `$LIB/MY-STYLES.md` for the style frame, comparison when applicable, demo, and save. Use the upstream saved-style location so existing personal styles work with either skill entry point.
+## Completeness and environment
 
-The previous `scripts/opus_studio.py` command remains available for projects already using its `film.json` format.
+- Run `sh "<skill-directory>/scripts/setup.sh" verify` to compare every source file with the pinned upstream Git blob manifest. `doctor` also checks Node 20+, FFmpeg 7+, ffprobe and Python 3.11+ or uv. Do not install system software without authorization.
+- Use `PLAYWRIGHT_CHROME` for an existing compatible browser. Set `LEMO_ANGLE=swiftshader` for software WebGL on a virtualized GPU when required. Retain upstream options for render size, frame rate, sample libraries, model mirrors and source-specific tools.
+- The full library and workflows are preserved; model downloads, instrument packs, source datasets, image-generation access and some style-specific packages remain runtime dependencies, exactly as in the original.
+- The upstream files in `library/` are unmodified. The Opus entry point, full-snapshot installation, integrity verification and host adaptation are additions. Preserve the original licences, attribution and third-party credits. See `LICENSE.lemo-opuscar` and `library/LICENSE`.
+
+[Original gallery](https://lemomo-ai.github.io/lemo-opuscar/zh/) · [Lemo-Opuscar by Lemomo (LemoLab)](https://github.com/lemomo-ai/lemo-opuscar)

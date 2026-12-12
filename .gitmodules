@@ -1,0 +1,3 @@
+[submodule "opus-film-studio-library"]
+	path = opus-film-studio/library
+	url = https://github.com/lemomo-ai/lemo-opuscar.git

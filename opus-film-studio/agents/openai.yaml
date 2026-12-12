@@ -1,4 +1,4 @@
 interface:
   display_name: "Opus Film Studio"
-  short_description: "Make code-driven films with the full Lemo-Opuscar library."
-  default_prompt: "Use $opus-film-studio to choose a style from the full Lemo-Opuscar catalog and produce an original short film about my topic."
+  short_description: "使用完整 99 种原版风格制作、配音、配乐与渲染短片"
+  default_prompt: "Use $opus-film-studio to choose an original style and produce a complete film with narration, music, subtitles, verified rendering, and reproducible source."

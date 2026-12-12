@@ -1,0 +1,9 @@
+.library.install.lock
+library/node_modules/
+library/.venv/
+library/.lemo-*
+library/films/
+library/core/tts/*.onnx
+library/core/tts/voices-v1.0.bin
+**/__pycache__/
+*.pyc

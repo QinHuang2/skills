@@ -1,0 +1,14 @@
+Opus Film Studio integrates Lemo-Opuscar by Lemomo (LemoLab).
+https://github.com/lemomo-ai/lemo-opuscar
+
+Pinned original revision: 439b98af08b04400f8fd8a8dd19cd773c0c96532
+
+All files materialized in library/ are unchanged upstream files, checked against
+upstream-manifest.json. Original guides and prompts are CC BY-NC 4.0, original
+project code is MIT, and the project's licensable contributions to demo films
+and stills are CC BY 4.0. Third-party material retains its own terms.
+See LICENSE.lemo-opuscar, library/LICENSE, library/LICENSES and library/REUSE.toml.
+
+Changes outside library/: renamed skill entry point, host adaptation, complete
+snapshot installer, integrity checks and verification tests. No authorship of
+the original library, characters, films or third-party materials is claimed.
